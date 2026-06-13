@@ -21,4 +21,13 @@ CREATE TABLE orders (
     product_id INT REFERENCES products(product_id),
     quantity INT NOT NULL DEFAULT 1,
     price_at_purchase DECIMAL(10, 2) NOT NULL
-); 
+);
+CREATE VIEW customer_revenue_summary AS
+SELECT 
+    u.user_id,
+    u.username,
+    u.email,
+    COALESCE(SUM(o.total_amount), 0) AS total_money_spent
+FROM users u
+LEFT JOIN orders o ON u.user_id = o.user_id
+GROUP BY u.user_id, u.username, u.email; 
